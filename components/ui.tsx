@@ -28,7 +28,7 @@ export function PasswordInput(p: React.InputHTMLAttributes<HTMLInputElement>) {
 export const Textarea = (p: React.TextareaHTMLAttributes<HTMLTextAreaElement>) => <textarea rows={4} {...p} className={clsx(field, p.className)} />;
 export const Select = (p: React.SelectHTMLAttributes<HTMLSelectElement>) => <select {...p} className={clsx(field, p.className)} />;
 export const Label = ({ children, ...p }: React.LabelHTMLAttributes<HTMLLabelElement>) => <label {...p} className="mb-1.5 block text-sm font-semibold text-[#354039]">{children}</label>;
-export const Field = ({ label, children }: { label: string; children: React.ReactNode }) => <div className="mb-4"><Label>{label}</Label>{children}</div>;
+export const Field = ({ label, children, className }: { label: string; children: React.ReactNode; className?: string }) => <div className={clsx("mb-4", className)}><Label>{label}</Label>{children}</div>;
 export const Badge = ({ children, tone = "olive" }: { children: React.ReactNode; tone?: "olive" | "lav" | "ink" }) =>
   <span className={clsx("inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold", tone === "olive" && "bg-[#EEF1E8] text-[#456048]", tone === "lav" && "bg-[#E4EFE9] text-[#176B52]", tone === "ink" && "bg-[#202820] text-white")}>{children}</span>;
 export const Skeleton = ({ className = "h-6 w-full" }: { className?: string }) => <div className={clsx("skeleton", className)} />;
